@@ -1,0 +1,15 @@
+{
+  "name": "github-activity-cli",
+  "version": "2.0.0",
+  "description": "GitHub Activity CLI — Clean Architecture + OOP",
+  "main": "src/main.js",
+  "bin": {
+    "github-activity": "./src/main.js"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test":  "node tests/run-all.js"
+  },
+  "keywords": ["github", "cli", "clean-architecture", "oop"],
+  "license": "MIT"
+}
