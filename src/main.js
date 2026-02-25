@@ -12,8 +12,20 @@
 const { createContainer } = require('../config/container');
 
 async function main() {
-  const { controller } = createContainer();
-  const success        = await controller.handle(process.argv.slice(2));
+  const { controller, db, getPendingSave } = createContainer();
+  const success = await controller.handle(process.argv.slice(2));
+
+  // 1. Attend la promesse de sauvegarde BDD lancée par le listener EventBus.
+  //    Sans ce await, pool.end() se termine avant que la requête SQL parte.
+  if (getPendingSave) {
+    await getPendingSave()?.catch(() => {});
+  }
+
+  // 2. Ferme proprement le pool pg (draine les dernières connexions).
+  if (db && typeof db.disconnect === 'function') {
+    await db.disconnect().catch(() => {});
+  }
+
   process.exit(success ? 0 : 1);
 }
 
